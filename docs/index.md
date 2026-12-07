@@ -160,7 +160,7 @@ features:
     </div>
     <div>
       <strong>部署在你的平台</strong>
-      <span>支持 Vercel、Netlify、Cloudflare Pages、VPS 等路径。</span>
+      <span>支持 Vercel、Netlify、Cloudflare Workers、Cloudflare Pages、VPS 等路径。</span>
     </div>
     <div>
       <strong>主题可以继续演进</strong>

@@ -8,7 +8,7 @@ NotionNext 支持多种部署方式，本指南将详细介绍各种部署选项
 
 ### 0. 本地统一基线（推荐）
 
-为提升跨平台兼容性（Vercel / Cloudflare Pages / Netlify / EdgeOne Pages 等），本项目建议统一使用以下最简流程：
+为提升跨平台兼容性（Vercel / Cloudflare Workers / Cloudflare Pages / Netlify / EdgeOne Pages 等），本项目建议统一使用以下最简流程：
 
 ```bash
 # Node 22（版本以仓库根目录 `.nvmrc` 为准，便于与各平台预装列表对齐）
@@ -337,7 +337,7 @@ docker-compose up -d
 
 ## 静态导出部署
 
-适用于 GitHub Pages、Cloudflare Pages 等静态托管服务。
+适用于 Cloudflare Workers、Cloudflare Pages、GitHub Pages 等静态托管服务。
 
 ### 构建静态文件
 
@@ -346,6 +346,22 @@ yarn export
 ```
 
 若构建出现 Notion API 过慢或 `timeout of 300 seconds`，可在平台环境变量中配置 `BUILD_PREFETCH_ENABLED`、`STATIC_PAGE_GENERATION_TIMEOUT` 等，详见 [docs/user-guide/deploy/build-tuning.md](docs/user-guide/deploy/build-tuning.md)。
+
+### Cloudflare Workers 部署（推荐）
+
+使用 [`cf` CLI](https://developers.cloudflare.com/cf/) 可直接将 `./out` 部署为 [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)，无需预先手写配置文件：
+
+```bash
+# 安装 cf CLI（或使用 npx cf）并登录
+npm install --global cf
+cf auth login
+
+# 静态导出并部署
+yarn export
+cf deploy ./out
+```
+
+如需自定义 404 页面（`notFoundHandling: "404-page"`）或域名，可按需添加 [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/)。通过 Cloudflare Workers Builds 连接 Git 自动构建、GitHub Actions CI 以及基于 [vinext](https://vinext.dev/) 的动态 SSR 方案，详见 [docs/user-guide/deploy/cloudflare-workers.md](docs/user-guide/deploy/cloudflare-workers.md)（Cloudflare Pages 步骤见 [docs/user-guide/deploy/cloudflare-pages.md](docs/user-guide/deploy/cloudflare-pages.md)）。
 
 ### GitHub Pages 部署
 

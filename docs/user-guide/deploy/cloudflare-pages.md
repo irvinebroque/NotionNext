@@ -34,6 +34,19 @@ CloudFlare部署方案，以及其他所有使用 静态导出的方案，默认
 NotionNext如何配置Algolia
 :::
 
+## Cloudflare Workers 部署（推荐）
+
+Cloudflare Workers 已内置 [Static Assets](https://developers.cloudflare.com/workers/static-assets/)，可以直接部署 NotionNext 通过 `yarn export` 生成的 `./out` 静态目录，支持通过 [`cf` CLI](https://developers.cloudflare.com/cf/) 零配置上线，或接入 [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) 实现 Git 推送自动构建与 Deploy Hooks 触发更新：
+
+```bash
+# 导出静态文件并直接部署到 Cloudflare Workers（无需手写配置文件）
+yarn export
+npx cf deploy ./out
+```
+
+如需自定义 404 页面（`notFoundHandling: "404-page"`）或绑定自定义域名，可按需添加 [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/)；如需探索动态 Next.js SSR，则可使用 [vinext](https://vinext.dev/)（见 [Next.js on Cloudflare Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/)）。完整步骤（含 Workers Builds、GitHub Actions CI、自定义域名与 `vinext` 说明）请参阅 **[Cloudflare Workers 部署指南](./cloudflare-workers.md)**。
+
+下文保留原有的 **Cloudflare Pages** 静态部署步骤与 V3 构建镜像迁移说明。
 
 ## ⚠️ Cloudflare Pages 构建镜像 V1 弃用通知
 
@@ -66,8 +79,8 @@ Build your next application with Cloudflare Pages
 
 ![Untitled](/legacy/eae0c1921ef7ccc0.png)
 
-::: warning 注意
-注意，2026年新版的Cloudflare 默认引导部署Workers，但是NotionNext目前的代码不支持Workers动态。 暂时还是选择使用Pages静态部署：
+::: tip 提示
+Cloudflare 控制台默认引导创建 **Workers**（NotionNext 可直接通过 Workers Static Assets 部署 `yarn export` 生成的 `./out` 目录，详见 [Cloudflare Workers 部署指南](./cloudflare-workers.md)）。如果你希望继续使用 **Cloudflare Pages**，请点击页面底部的 **Pages** 入口：
 ![部署页面底部有个小小的Pages](/legacy/2e139d8baa050794.png)
 :::
 
