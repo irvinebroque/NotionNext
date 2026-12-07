@@ -4,6 +4,19 @@
 
 > 与 `yarn export` 博客静态站不同：文档站**不**需要 `NOTION_PAGE_ID`。
 
+## Cloudflare Workers 部署（推荐，`cf` CLI）
+
+VitePress 构建产物 `.vitepress/dist` 可以直接通过 [`cf` CLI](https://developers.cloudflare.com/cf/) 部署为 [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)，无需预先手写配置文件：
+
+```bash
+yarn docs:site:build
+npx cf deploy .vitepress/dist
+```
+
+如需自定义 Worker 名称、404 页面（`notFoundHandling: "404-page"`）或自定义域名，可添加 [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/)；在 GitHub Actions 中只需配置 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`，运行 `npx cf deploy .vitepress/dist` 即可完成自动发布（详见 [Use `cf` in CI](https://developers.cloudflare.com/cf/ci/)）。
+
+下文为 **Cloudflare Pages** 的文档站部署方式。
+
 ## 组织仓库推荐：GitHub Actions 部署（无需 CF 连 Git）
 
 GitHub **组织**下的仓库，在 Cloudflare 里「连接 Git」常出现权限、安装范围或仓库列表异常。更稳妥的做法：
@@ -147,4 +160,5 @@ npx wrangler pages deploy .vitepress/dist --project-name=notionnext-docs
 ## 相关
 
 - [WEBSITE.md](../WEBSITE.md)  
-- [cloudflare-pages.md](./cloudflare-pages.md) — 博客 `yarn export` 静态站
+- [cloudflare-workers.md](./cloudflare-workers.md) — 博客 Cloudflare Workers 部署
+- [cloudflare-pages.md](./cloudflare-pages.md) — 博客 `yarn export` 静态站（Cloudflare Pages）

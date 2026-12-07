@@ -106,7 +106,7 @@ Web3.0的核心是区块链技术，它是一种去中心化的分布式数据�
 
 ## 4.特别说明
 
-[cloudflarePage](/user-guide/deploy/cloudflare-pages) 和 4everland 这两种部署方案，实际上是将Next项目导出为静态html。
+[Cloudflare Workers](/user-guide/deploy/cloudflare-workers)、[Cloudflare Pages](/user-guide/deploy/cloudflare-pages) 静态导出和 4everland 这几种部署方案，实际上是将 Next 项目导出为静态 html。
 
 这样做的缺陷是不支持根据notion内容动态更新。
 

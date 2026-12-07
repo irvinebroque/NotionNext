@@ -1,6 +1,6 @@
 # 构建性能与 Notion API 限流（环境变量）
 
-> 适用于 `yarn build`、`yarn export` 及 Cloudflare Pages、Netlify、VPS 等**在 CI 中拉取 Notion 数据**的场景。  
+> 适用于 `yarn build`、`yarn export` 及 Cloudflare Workers、Cloudflare Pages、Netlify、VPS 等**在 CI 中拉取 Notion 数据**的场景。  
 > 实现：`lib/build/buildEnv.js` · 构建日志关键字 `[BuildEnv]`
 
 ## 背景
@@ -23,7 +23,7 @@ Sending SIGTERM signal to Next.js build worker due to timeout of 300 seconds
 
 ## 环境变量一览
 
-在部署平台（Cloudflare Pages → **Settings → Environment variables**）或本地 `.env.local` 中配置（**构建时**生效，无需 `NEXT_PUBLIC_` 前缀）：
+在部署平台（Cloudflare Workers → **Settings → Build → Build variables and secrets**，Cloudflare Pages → **Settings → Environment variables**）或本地 `.env.local` 中配置（**构建时**生效，无需 `NEXT_PUBLIC_` 前缀）：
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Sending SIGTERM signal to Next.js build worker due to timeout of 300 seconds
 
 ## 推荐配置
 
-### Cloudflare Pages / 文章多 / API 单次 >5s
+### Cloudflare Workers / Pages · 文章多 / API 单次 >5s
 
 优先**关闭全量预热**，并**拉长单页超时**：
 
@@ -105,6 +105,7 @@ PERF_PAGE_DATA_FAIL=true yarn perf:page-data
 
 ## 相关文档
 
+- [Cloudflare Workers 部署](./cloudflare-workers.md)
 - [Cloudflare Pages 静态部署](./cloudflare-pages.md)
 - [Vercel 静态导出](./vercel-static.md)
 - [部署索引](./index.md)

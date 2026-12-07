@@ -54,7 +54,7 @@ Notion 也集成了 AI 写作能力，可以辅助起草、润色、总结和翻
 
 ### 3. 部署与静态化
 
-NotionNext 支持多种部署方式，包括 Vercel、Cloudflare Pages、EdgeOne Pages、Netlify、Zeabur、4EVERLAND 和 VPS。新手建议先从 [Vercel 部署](./deploy-vercel.md) 开始。
+NotionNext 支持多种部署方式，包括 Vercel、Cloudflare Workers、Cloudflare Pages、EdgeOne Pages、Netlify、Zeabur、4EVERLAND 和 VPS。新手建议先从 [Vercel 部署](./deploy-vercel.md) 开始。
 
 站点可以使用 ISR 缓存、静态导出、伪静态路径、构建预热和 Notion 请求限速等能力，在访问速度、构建稳定性和平台资源消耗之间取得平衡。相关说明见 [部署索引](./deploy/) 与 [构建性能调优](./deploy/build-tuning.md)。
 
