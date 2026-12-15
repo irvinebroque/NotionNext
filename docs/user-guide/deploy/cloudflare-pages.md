@@ -39,9 +39,10 @@ NotionNext如何配置Algolia
 Cloudflare Workers 已内置 [Static Assets](https://developers.cloudflare.com/workers/static-assets/)，可以直接部署 NotionNext 通过 `yarn export` 生成的 `./out` 静态目录，支持通过 [`cf` CLI](https://developers.cloudflare.com/cf/) 零配置上线，或接入 [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) 实现 Git 推送自动构建与 Deploy Hooks 触发更新：
 
 ```bash
-# 导出静态文件并直接部署到 Cloudflare Workers（无需手写配置文件）
+# 登录、导出静态文件并直接部署到 Cloudflare Workers（无需手写配置文件）
+npx cf@latest auth login
 yarn export
-npx cf deploy ./out
+npx cf@latest deploy ./out
 ```
 
 如需自定义 404 页面（`notFoundHandling: "404-page"`）或绑定自定义域名，可按需添加 [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/)；如需探索动态 Next.js SSR，则可使用 [vinext](https://vinext.dev/)（见 [Next.js on Cloudflare Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/)）。完整步骤（含 Workers Builds、GitHub Actions CI、自定义域名与 `vinext` 说明）请参阅 **[Cloudflare Workers 部署指南](./cloudflare-workers.md)**。

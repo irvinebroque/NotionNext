@@ -21,8 +21,8 @@ NotionNext 可以通过 [Cloudflare Workers Static Assets](https://developers.cl
 | 配置项 | 值 | 说明 |
 | --- | --- | --- |
 | Build command | `yarn export` | 执行静态导出，产物输出到 `./out` |
-| Deploy command | `npx cf deploy ./out` | 直接将 `./out` 部署为 Workers 静态资源 |
-| Preview command（可选） | `npx cf previews deploy ./out` | 为非主分支生成预览链接 |
+| Deploy command | `npx cf@latest deploy ./out` | 直接将 `./out` 部署为 Workers 静态资源 |
+| Preview command（可选） | `npx cf@latest previews deploy ./out` | 为非主分支生成预览链接 |
 
 4. 在 **Build variables and secrets**（构建环境变量）中添加以下变量：
 
@@ -42,20 +42,20 @@ NotionNext 可以通过 [Cloudflare Workers Static Assets](https://developers.cl
 
 ## 方式二：使用 `cf` CLI 本地构建与部署
 
-使用官方 [`cf` CLI](https://developers.cloudflare.com/cf/)（要求 Node.js 22.23+ 或 24.22+）可以零配置直接部署静态导出产物：
+使用官方 [`cf` CLI](https://developers.cloudflare.com/cf/)（本项目请使用 Node.js 22 或 24 的最新补丁版本，最低分别为 22.23.0 和 24.22.0）可以零配置直接部署静态导出产物：
 
-1. 安装 `cf` 并登录 Cloudflare 账号（也可以直接使用 `npx cf` 免全局安装）：
+1. 安装 `cf` 并登录 Cloudflare 账号（也可以直接使用 `npx cf@latest` 免全局安装）：
 
 ```bash
-npm install --global cf
+npm install --global cf@latest
 cf auth login
 ```
 
 2. 本地预览与静态导出，然后直接部署 `./out` 目录：
 
 ```bash
-# 本地开发预览（可选，会自动调用 Next.js 开发服务器）
-cf dev
+# 本地预览（可选，使用 Next.js 开发服务器；预览后请先停止服务）
+yarn dev
 
 # 静态导出到 ./out
 yarn export
@@ -64,7 +64,7 @@ yarn export
 cf deploy ./out
 ```
 
-`cf deploy ./out` 会自动检测静态产物并创建仅包含静态资源的 Worker，Worker 名称默认取自 `package.json` 的 `name` 字段。如需在未登录或部署前校验产物，可运行：
+`cf deploy ./out` 只部署静态资源，无需在 Next.js 项目中运行 `cf init .`，Worker 名称默认取自 `package.json` 的 `name` 字段。如需在未登录或部署前校验产物，可运行：
 
 ```bash
 cf deploy ./out --dry-run
@@ -77,7 +77,7 @@ cf deploy ./out --dry-run
 1. 将 `cf` 添加为开发依赖，以便解析 `cf/config` 类型定义：
 
 ```bash
-yarn add -D cf
+yarn add -D cf@latest
 ```
 
 2. 在仓库根目录创建 `cloudflare.config.ts`：
@@ -108,7 +108,7 @@ cf deploy ./out
 
 ::: warning 注意事项
 - `cloudflare.config.ts` 不包含 `assets.directory` 字段，静态导出目录仍通过位置参数传给 `cf deploy ./out`。
-- **不要**在 NotionNext 的 `package.json` 中添加 `"type": "module"`（`next.config.js` 和 `blog.config.js` 依赖 CommonJS）。Node 会自动以 ESM 解析 `cloudflare.config.ts`，控制台仅输出一条可忽略的格式提示。
+- **不要**在 NotionNext 的 `package.json` 中添加 `"type": "module"`（`next.config.js` 和 `blog.config.js` 依赖 CommonJS）。Node.js 会将 `cloudflare.config.ts` 识别为 ES 模块，可能会提示未指定模块类型。
 :::
 
 ## 方式三：GitHub Actions 自动部署
@@ -119,7 +119,7 @@ cf deploy ./out
    - `NOTION_PAGE_ID`
    - `CLOUDFLARE_API_TOKEN`
    - `CLOUDFLARE_ACCOUNT_ID`
-2. 添加 `.github/workflows/deploy-workers.yml`：
+2. 添加 `.github/workflows/deploy-workers.yml`。来自 Fork 的拉取请求无法访问 `NOTION_PAGE_ID`，示例会跳过这类构建：
 
 ```yaml
 name: Deploy NotionNext to Cloudflare Workers
@@ -132,6 +132,7 @@ on:
 
 jobs:
   deploy:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     env:
       CF_SEND_TELEMETRY: "false"
@@ -145,9 +146,9 @@ jobs:
       - run: yarn export
         env:
           NOTION_PAGE_ID: ${{ secrets.NOTION_PAGE_ID }}
-      - run: npx cf deploy ./out --dry-run
+      - run: npx cf@latest deploy ./out --dry-run
       - if: github.event_name != 'pull_request'
-        run: npx cf deploy ./out
+        run: npx cf@latest deploy ./out
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

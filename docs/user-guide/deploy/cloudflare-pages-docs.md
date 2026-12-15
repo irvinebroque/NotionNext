@@ -8,12 +8,15 @@
 
 VitePress 构建产物 `.vitepress/dist` 可以直接通过 [`cf` CLI](https://developers.cloudflare.com/cf/) 部署为 [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)，无需预先手写配置文件：
 
+注意：博客和文档站从同一仓库部署时，默认会使用相同的 Worker 名称。请先为文档站指定不同的 `worker.name`，避免覆盖博客。
+
 ```bash
+npx cf@latest auth login
 yarn docs:site:build
-npx cf deploy .vitepress/dist
+npx cf@latest deploy .vitepress/dist
 ```
 
-如需自定义 Worker 名称、404 页面（`notFoundHandling: "404-page"`）或自定义域名，可添加 [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/)；在 GitHub Actions 中只需配置 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`，运行 `npx cf deploy .vitepress/dist` 即可完成自动发布（详见 [Use `cf` in CI](https://developers.cloudflare.com/cf/ci/)）。
+如需自定义 Worker 名称、404 页面（`notFoundHandling: "404-page"`）或自定义域名，可添加 [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/)；在 GitHub Actions 中只需配置 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`，运行 `npx cf@latest deploy .vitepress/dist` 即可完成自动发布（详见 [Use `cf` in CI](https://developers.cloudflare.com/cf/ci/)）。
 
 下文为 **Cloudflare Pages** 的文档站部署方式。
 

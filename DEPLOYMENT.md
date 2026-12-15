@@ -352,8 +352,8 @@ yarn export
 使用 [`cf` CLI](https://developers.cloudflare.com/cf/) 可直接将 `./out` 部署为 [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)，无需预先手写配置文件：
 
 ```bash
-# 安装 cf CLI（或使用 npx cf）并登录
-npm install --global cf
+# 安装 cf CLI（或使用 npx cf@latest）并登录
+npm install --global cf@latest
 cf auth login
 
 # 静态导出并部署
