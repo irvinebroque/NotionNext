@@ -315,12 +315,13 @@ NEXT_PUBLIC_NOTION_HOST=https://cdn.example.com
 
 不同平台的位置如下：
 
-| 平台             | 在哪里填                                  |
-| ---------------- | ----------------------------------------- |
-| Vercel           | Project Settings -> Environment Variables |
-| Cloudflare Pages | Settings -> Variables and Secrets         |
-| Docker / VPS     | `.env` 或容器环境变量                     |
-| 本地预览         | `.env.local` 或 PowerShell                |
+| 平台               | 在哪里填                                                |
+| ------------------ | ------------------------------------------------------- |
+| Vercel             | Project Settings -> Environment Variables               |
+| Cloudflare Workers | Settings -> Build -> Build variables and secrets        |
+| Cloudflare Pages   | Settings -> Variables and Secrets                       |
+| Docker / VPS       | `.env` 或容器环境变量                                   |
+| 本地预览           | `.env.local` 或 PowerShell                              |
 
 填的时候注意：
 
@@ -344,7 +345,7 @@ https://cdn.example.com/
 
 配置环境变量后，一定要重新部署博客。
 
-如果你用的是 Vercel 或 Cloudflare Pages：
+如果你用的是 Vercel、Cloudflare Workers 或 Cloudflare Pages：
 
 ```text
 重新触发一次 Deploy

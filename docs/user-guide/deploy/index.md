@@ -6,7 +6,7 @@
 
 1. [Vercel 部署](../deploy-vercel.md)（入门）
 2. [绑定域名](./vercel-domain.md)
-3. 流量增大时：[静态导出](./vercel-static.md) · [Netlify](./netlify.md) · [Cloudflare Pages](./cloudflare-pages.md)
+3. 流量增大时：[静态导出](./vercel-static.md) · [Netlify](./netlify.md) · [Cloudflare Workers](./cloudflare-workers.md) · [Cloudflare Pages](./cloudflare-pages.md)
 
 ## 全部部署文档
 
@@ -18,7 +18,8 @@
 | [vercel-static.md](./vercel-static.md) | `yarn export` 降额度 |
 | [vercel-redeploy.md](./vercel-redeploy.md) | 重新部署 |
 | [netlify.md](./netlify.md) | Netlify（4.0.9+） |
-| [cloudflare-pages.md](./cloudflare-pages.md) | Cloudflare 静态 |
+| [cloudflare-workers.md](./cloudflare-workers.md) | Cloudflare Workers（静态导出 / `cf` CLI / vinext） |
+| [cloudflare-pages.md](./cloudflare-pages.md) | Cloudflare Pages 静态 |
 | [notion-image-proxy.md](./notion-image-proxy.md) | Cloudflare Worker 图片反代、浏览器长期缓存与 304 验证 |
 | [edgeone-pages.md](./edgeone-pages.md) | **腾讯云 EdgeOne**（Node 版本、ENOSPC、Next SSG 预设） |
 | [build-tuning.md](./build-tuning.md) | **构建超时 / Notion 预热与限流**（环境变量） |

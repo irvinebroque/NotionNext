@@ -39,7 +39,7 @@ Vercel的个人免费版足够普通的博客网站使用，但如果你的网�
 
 ### 另一种纯静态部署
 
-另一种就是直接用[Cloudflare的部署方案](/user-guide/deploy/cloudflare-pages)， 而这种方案也是静态导出，需要在更新文章后重新部署。
+另一种就是直接用 [Cloudflare Workers](/user-guide/deploy/cloudflare-workers) 或 [Cloudflare Pages](/user-guide/deploy/cloudflare-pages) 部署，静态导出模式同样需要在更新文章后重新部署。
 
 ## 原文链接
 
